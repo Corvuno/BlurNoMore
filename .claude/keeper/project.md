@@ -21,33 +21,33 @@ of that file.
 
 ## The Keeper's design readings
 
-How the Keeper reads the product's design. These are its own readings, not rules the owner set; change one when
-the owner's use shows it is wrong.
+How the Keeper reads the product's design. These are readings, not settled rules; change one when use shows it
+is wrong.
 
-- **Run information goes in the log; the window holds the setup controls.** The owner looks at the log while a
-  run works, not at the window. So progress, "still working" lines, FAILED lines and times go in the log. The
+- **Run information goes in the log; the window holds the setup controls.** During a run the log is what gets
+  watched, not the window. So progress, "still working" lines, FAILED lines and times go in the log. The
   window gets no extra status lines, spinners or counters. (4.8 put a status line with a spinner above the log;
-  the owner asked why it was there, and 4.9.1 took it out.)
+  4.9.1 took it out.)
 
-## The owner's own copy
+## The copy in use
 
-The owner runs BlurNoMore from `D:\PortableApps\BlurNoMore` on their Windows PC. Every landing on main
+BlurNoMore is used from `D:\PortableApps\BlurNoMore` on a Windows PC. Every landing on main
 also updates that folder while this project has folder access to it: copy the tracked files from main
 over it (the .bat with CRLF line endings), nothing else. Files under `.claude/` can't be written
 there by the remote folder tools; they are the Keeper's own files and the program doesn't need them. First compare: a local file that differs from
-main and matches no older commit is the owner's own edit; report it and never overwrite it silently.
+main and matches no older commit is an edit made there by hand; report it and never overwrite it silently.
 Never touch what the repo doesn't track: `settings/`, old `blurnomore_*.json`, `models/`, `realesrgan/`,
-`seedvr2/` and anything else there is the owner's data. (2026-11-23: the owner had been downloading the
-files by hand after every landing.)
+`seedvr2/` and anything else there is data of that copy. This
+saves downloading the files by hand after every landing.
 
 ## What else to read, and when
 
 - `build-rules.md` before building anything.
-- What the owner settled so far is in `README.md` under "Why it makes these choices" and
-  "Version history"; it came out of the conversations that built version 1 to 3.1. Newly settled
+- What is settled so far is in `README.md` under "Why it makes these choices" and
+  "Version history"; it covers the choices behind version 1 to 3.1. Newly settled
   points go there too, in the same plain words, and into this list if they are not about the
   program's behaviour: (none yet).
-- `vision.md` is a draft until the owner settles it.
+- `vision.md` is a draft until it is settled.
 
 ## The backlog
 

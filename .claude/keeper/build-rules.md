@@ -6,7 +6,7 @@ once: the `pip install` line in `BlurNoMore.bat`, the import guard at the top of
 the README. Windows comes first; it should keep running on Linux for the checks.
 
 **How it is written.**
-- The owner's images are only read. Output goes to a new date-stamped PDF or `_blurnomore_work`.
+- The pictures put in are only read. Output goes to a new date-stamped PDF or `_blurnomore_work`.
 - A setting lives in four places that stay in step: the `Options` class, the window (with a
   `HELP` text in plain words), the command-line options, and the README's settings table.
 - Any setting that changes how a page looks goes into `key_fields` in `_run`, or old cached
@@ -26,7 +26,7 @@ the README. Windows comes first; it should keep running on Linux for the checks.
   say what was and was not seen.
 
 **Review checklist (the checker).**
-- Originals untouched; no file overwritten that the owner may have seen.
+- Originals untouched; no earlier result overwritten.
 - A new or changed setting is in all four places, and in `key_fields` if it changes pages.
 - A failure in one image does not stop the run; the log says what went wrong.
 - No new package without the three places above.
