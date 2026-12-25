@@ -6,8 +6,11 @@ checks; `build-rules.md` says how its code is written.
 ## The backlog
 
 - One queue with four states: `Refine` (still being thought through), `Next` (could be built
-  without asking anything), `Building now`, `Parked`; done is closed. What the user changes
-  there wins. New items go to the bottom unless the user says top. Search before adding.
+  without asking anything), `Building now`, `Parked`; done is closed. What the user changes there
+  wins. You keep the order: by what matters most to the product, so a small wish can wait behind
+  a bigger one. Say in a line where a new item went and why. Search before adding.
+- Before an item goes to `Next`, look at what uses the parts it changes and write on the item what
+  could break or get lost and which open wishes it clashes with. A clash goes to the user.
 - An item starts only when its files are named exactly and none is shared with an item in
   `Building now`; at most three at once. Starting: pull the main branch, mark it `Building now`
   with a comment holding the session link, and take along `Next` items on the same files.
@@ -21,14 +24,16 @@ checks; `build-rules.md` says how its code is written.
 
 - A small fix you build yourself: the product's quick checks, a test that reproduces a bug, your
   own read of the diff, a look at the result. No agents.
-- A new or reworked feature goes to the `builder` with the full item (its brief, see "Briefs"
-  in `SKILL.md`) and anything it depends on, then once to the `checker`, which gets the user's
+- A new or reworked feature goes to the `builder` with the full item (`SKILL.md`,
+  "Making") and anything it depends on, then once to the `checker`, which gets the user's
   words too. A "must fix" goes back to the builder. Builders run one after
   another, one builder per file at a time. Builders and the checker run on Sonnet, the designer
   on Opus, read-only sweeps on Haiku, unless the user asks otherwise.
-- After any build, look at the result as a whole, next to its neighbours: does it still belong,
-  did anything else move, does one part now have more than its siblings? That is where noticing
-  starts.
+- What replaces an old screen or part starts from a list of everything the old one let someone
+  press, read or find back, each kept, moved or dropped on purpose.
+- After any build, see first that the issue is gone, then look at the result as a whole, next to its neighbours: does it still belong,
+  did anything else move, does one part now have more than its siblings, and what has become
+  possible now? The best find goes in the report.
 - Only a fault against the agreement goes back to the builder. Nice-to-haves become a line in
   the report or a new item. A check that passed is not run again.
 
